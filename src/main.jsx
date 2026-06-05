@@ -22,6 +22,13 @@ import {
 import QRCode from 'qrcode';
 import './styles.css';
 
+window.onerror = function(msg, url, line, col, err) {
+  var root = document.getElementById('root');
+  if (root) {
+    root.innerHTML = '<div style="padding:40px;font-family:sans-serif;color:#c00;"><h2>JS 错误</h2><pre style="background:#fff3cd;padding:16px;border-radius:8px;overflow:auto;">' + (msg || '') + '\n行: ' + line + ':' + col + '\n' + (err && err.stack || '') + '</pre></div>';
+  }
+};
+
 import { chapters, guideCards, faultCodes, product } from './data.js';
 
 
@@ -148,7 +155,7 @@ function App() {
         <div>
           <h2>验证样机</h2>
           <p>本样机已跑通传统 PDF 说明书到手机网页、三条竖屏视频、SRT 字幕、中文旁白和二维码的最小闭环。当前产品画面为示意动画，后续可替换实拍素材和数字人口播。</p>
-          <p style="margin-top:10px;">🔍 <a href="review.html" style="color:#00a7b5;font-weight:700;">打开审核台</a> — 确认抽取内容、分镜和安全提示</p>
+          <p style={{marginTop: 10}}>🔍 <a href="review.html" style="color:#00a7b5;font-weight:700;">打开审核台</a> — 确认抽取内容、分镜和安全提示</p>
         </div>
         <div className="tool-fallbacks">
           <span>设计平台不可用：本地 SVG/HTML 海报或国产设计平台替代</span>
@@ -216,6 +223,30 @@ function Presenter() {
   );
 }
 
+
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  render() {
+    if (this.state.error) {
+      return React.createElement("div", {
+        style: { padding: 40, fontFamily: "sans-serif", color: "#c00" }
+      },
+        React.createElement("h2", null, "页面出错了"),
+        React.createElement("pre", {
+          style: { background: "#fff3cd", padding: 16, borderRadius: 8, overflow: "auto", maxHeight: 400 }
+        }, this.state.error.message + "\n\n" + this.state.error.stack)
+      );
+    }
+    return this.props.children;
+  }
+}
+
 function OxygenMachine({ mode = 'normal' }) {
   const classes = `machine ${mode === 'hero' ? 'machine-hero' : ''}`;
   return (
@@ -248,4 +279,4 @@ function OxygenMachine({ mode = 'normal' }) {
   );
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(React.createElement(ErrorBoundary, null, React.createElement(App)));
