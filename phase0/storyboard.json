@@ -1,0 +1,208 @@
+{
+  "schema": "StoryboardJSON.phase0.v1",
+  "product": {
+    "brand": "Panasonic",
+    "name": "小型医用制氧机",
+    "models": [
+      "ZY-5EW",
+      "ZY-3EW"
+    ],
+    "manual_pages": 28,
+    "audience": [
+      "普通家庭用户",
+      "老人",
+      "护理人员"
+    ]
+  },
+  "render_policy": {
+    "video_format": "MP4 H.264 + AAC",
+    "mobile_ratio": "9:16",
+    "resolution": "720x1280",
+    "style": "说明书级示意动画 + 大字幕 + 箭头高亮",
+    "accuracy_policy": "产品外观和操作部件以说明书结构图为依据，正式版替换实拍素材。"
+  },
+  "clips": [
+    {
+      "id": "01-humidifier",
+      "title": "安装湿化瓶",
+      "duration_seconds": 45,
+      "source_pages": [
+        9,
+        10
+      ],
+      "video": "public/assets/videos/01-humidifier.mp4",
+      "subtitle": "public/assets/subtitles/01-humidifier.srt",
+      "audio_source": "public/assets/audio/01-humidifier.wav",
+      "narration": [
+        "打开主机后部湿化瓶舱盖，取出湿化瓶。",
+        "旋开湿化瓶盖，加入纯净水，水位不要超过最高水位线。",
+        "将湿化瓶盖拧紧，装回湿化瓶舱室。",
+        "无论瓶内是否加水，使用时都必须安装湿化瓶。",
+        "本片为说明书级示意动画，具体以实物为准。"
+      ],
+      "visual_beats": [
+        "后部湿化瓶舱盖高亮",
+        "湿化瓶取出并显示最高水位线",
+        "纯净水注入动画",
+        "湿化瓶装回并显示必须安装提示"
+      ]
+    },
+    {
+      "id": "02-oxygen-start",
+      "title": "开机吸氧",
+      "duration_seconds": 50,
+      "source_pages": [
+        10,
+        11,
+        12
+      ],
+      "video": "public/assets/videos/02-oxygen-start.mp4",
+      "subtitle": "public/assets/subtitles/02-oxygen-start.srt",
+      "audio_source": "public/assets/audio/02-oxygen-start.wav",
+      "narration": [
+        "接入电源，确认插头和插座接触牢固。",
+        "打开后部总电源，再按前面板制氧开关。",
+        "连接鼻氧管，确认管路没有折瘪或堵塞。",
+        "按流量键调节流量，吸氧时间和流量请遵医嘱。",
+        "初始开机约三十分钟后，氧浓度进入更稳定状态。"
+      ],
+      "visual_beats": [
+        "接入 220V 电源提示",
+        "后部总电源与前面板开关键高亮",
+        "鼻氧管路径示意",
+        "流量键和遵医嘱提示",
+        "30 分钟稳定提示卡片"
+      ]
+    },
+    {
+      "id": "03-alarm",
+      "title": "报警故障速查",
+      "duration_seconds": 40,
+      "source_pages": [
+        18,
+        19,
+        24
+      ],
+      "video": "public/assets/videos/03-alarm.mp4",
+      "subtitle": "public/assets/subtitles/03-alarm.srt",
+      "audio_source": "public/assets/audio/03-alarm.wav",
+      "narration": [
+        "绿灯表示系统完好，设备正常运行。",
+        "黄灯表示氧浓度低警告，可先关机重启观察。",
+        "红灯闪烁或显示 E 一、E 二、E 三、E 四时，请先停机确认安全。",
+        "E 一表示压缩机故障，E 二表示低氧流量，E 三表示低氧浓度，E 四表示通讯故障。",
+        "无法恢复时，请联系 Panasonic 客服或专业维修人员。"
+      ],
+      "visual_beats": [
+        "绿黄红指示灯状态卡",
+        "E1/E2/E3/E4 代码轮播",
+        "停机确认安全提示",
+        "联系售后提示"
+      ]
+    },
+    {
+      "id": "04-panel-overview",
+      "title": "认识操作面板",
+      "duration_seconds": 35,
+      "source_pages": [
+        7,
+        8
+      ],
+      "video": "public/assets/videos/04-panel-overview.mp4",
+      "subtitle": "public/assets/subtitles/04-panel-overview.srt",
+      "audio_source": "public/assets/audio/04-panel-overview.wav",
+      "narration": [
+        "制氧机正面面板包含显示屏和操作按键。",
+        "从左到右依次为定时加、定时减、流量调节和语音键。",
+        "底部大圆形为制氧开关，按下即可开始制氧。",
+        "显示屏显示当前档位和状态指示灯。",
+        "本片为说明书级示意动画，具体以实物为准。"
+      ],
+      "visual_beats": [
+        "正面面板全景",
+        "各按键依次高亮标注",
+        "显示屏和指示灯区域放大",
+        "开关按键特写"
+      ]
+    },
+    {
+      "id": "05-timer",
+      "title": "定时设置",
+      "duration_seconds": 30,
+      "source_pages": [
+        11,
+        12
+      ],
+      "video": "public/assets/videos/05-timer.mp4",
+      "subtitle": "public/assets/subtitles/05-timer.srt",
+      "audio_source": "public/assets/audio/05-timer.wav",
+      "narration": [
+        "按定时加或定时减键设置吸氧时间。",
+        "每按一次增加或减少一分钟。",
+        "设置完成后，到时间自动停止制氧。",
+        "不设置定时则持续运行，最长可设 120 分钟。",
+        "本片为说明书级示意动画，具体以实物为准。"
+      ],
+      "visual_beats": [
+        "定时加减键高亮",
+        "显示屏时间数字递增动画",
+        "自动停机提示卡片",
+        "最长定时 120 分钟标注"
+      ]
+    },
+    {
+      "id": "06-nebulizer",
+      "title": "雾化操作",
+      "duration_seconds": 45,
+      "source_pages": [
+        13,
+        14
+      ],
+      "video": "public/assets/videos/06-nebulizer.mp4",
+      "subtitle": "public/assets/subtitles/06-nebulizer.srt",
+      "audio_source": "public/assets/audio/06-nebulizer.wav",
+      "narration": [
+        "如需雾化治疗，请使用雾化组件。",
+        "将雾化杯连接至主机雾化出气口。",
+        "加入药液，盖好雾化杯盖。",
+        "连接雾化管路和面罩或咬嘴。",
+        "按下制氧开关，调节至雾化档位。",
+        "本片为说明书级示意动画，具体以实物为准。"
+      ],
+      "visual_beats": [
+        "雾化组件展示",
+        "雾化杯安装步骤",
+        "药液加入示意",
+        "管路连接路径",
+        "雾化档位切换提示"
+      ]
+    },
+    {
+      "id": "07-shutdown",
+      "title": "关机收纳",
+      "duration_seconds": 35,
+      "source_pages": [
+        14,
+        17
+      ],
+      "video": "public/assets/videos/07-shutdown.mp4",
+      "subtitle": "public/assets/subtitles/07-shutdown.srt",
+      "audio_source": "public/assets/audio/07-shutdown.wav",
+      "narration": [
+        "使用完毕后，先按制氧开关关闭制氧。",
+        "再关闭后部总电源开关。",
+        "拔下电源插头，取下鼻氧管。",
+        "湿化瓶中的水应倒掉并晾干保存。",
+        "将设备置于干燥通风处存放。",
+        "本片为说明书级示意动画，具体以实物为准。"
+      ],
+      "visual_beats": [
+        "关闭制氧开关",
+        "关闭总电源",
+        "拔插头和收纳鼻氧管",
+        "倒水晾干湿化瓶",
+        "设备存放位置示意"
+      ]
+    }
+  ]
+}

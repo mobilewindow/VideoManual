@@ -1,0 +1,35 @@
+{
+  "scripts": {
+    "serve": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "render": "node tools/render-videos.mjs",
+    "render:mp4": "node tools/render-mp4-from-frames.mjs",
+    "phase0:artifacts": "python tools/build_phase0_artifacts.py",
+    "phase0:qr": "node tools/generate_phase0_qr.mjs",
+    "phase0:verify": "node tools/verify_phase0.mjs",
+    "remotion:studio": "npx remotion studio",
+    "remotion:render": "npx remotion render",
+    "remotion:render:humidifier": "npx remotion render 01-humidifier public/assets/videos/01-humidifier-remotion.mp4",
+    "remotion:render:oxygen": "npx remotion render 02-oxygen-start public/assets/videos/02-oxygen-start-remotion.mp4",
+    "remotion:render:alarm": "npx remotion render 03-alarm public/assets/videos/03-alarm-remotion.mp4",
+    "remotion:render:panel": "npx remotion render 04-panel-overview public/assets/videos/04-panel-overview.mp4",
+    "remotion:render:timer": "npx remotion render 05-timer public/assets/videos/05-timer.mp4",
+    "remotion:render:nebulizer": "npx remotion render 06-nebulizer public/assets/videos/06-nebulizer.mp4",
+    "remotion:render:shutdown": "npx remotion render 07-shutdown public/assets/videos/07-shutdown.mp4",
+    "remotion:render:all": "npm run remotion:render:humidifier && npm run remotion:render:oxygen && npm run remotion:render:alarm && npm run remotion:render:panel && npm run remotion:render:timer && npm run remotion:render:nebulizer && npm run remotion:render:shutdown"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@remotion/cli": "^4.0.472",
+    "@vitejs/plugin-react": "latest",
+    "lucide-react": "latest",
+    "qrcode": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "remotion": "^4.0.472",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "playwright": "latest"
+  }
+}

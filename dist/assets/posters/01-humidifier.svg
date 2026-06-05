@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e7fbfb"/>
+      <stop offset=".62" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#f0e3d2"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="28" stdDeviation="28" flood-color="#14213d" flood-opacity=".24"/>
+    </filter>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+  <rect y="1380" width="1080" height="540" fill="#d8c0a8"/>
+  <rect x="70" y="74" width="350" height="58" rx="29" fill="rgba(255,255,255,.82)"/>
+  <text x="245" y="112" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="900" fill="#123b64">松下制氧机视频说明书</text>
+  <text x="70" y="230" font-family="Microsoft YaHei, sans-serif" font-size="80" font-weight="900" fill="#14213d">安装湿化瓶</text>
+  <text x="74" y="328" font-family="Microsoft YaHei, sans-serif" font-size="38" font-weight="700" fill="#526074">加水不超过最高水位线，装回必须到位</text>
+  <g filter="url(#shadow)">
+    <rect x="324" y="590" width="432" height="816" rx="42" fill="#edf4f8" stroke="#fff" stroke-width="8"/>
+    <text x="540" y="672" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#123b64">Panasonic</text>
+    <rect x="396" y="748" width="288" height="145" rx="18" fill="#172033"/>
+    <text x="440" y="825" font-family="Arial, sans-serif" font-size="62" font-weight="900" fill="#8cf6ff">01</text>
+    <circle cx="638" cy="798" r="12" fill="#31d158"/><circle cx="638" cy="832" r="12" fill="#ffd166"/><circle cx="638" cy="866" r="12" fill="#ef476f"/>
+    <rect x="408" y="934" width="118" height="50" rx="12" fill="#fff"/><rect x="554" y="934" width="118" height="50" rx="12" fill="#fff"/>
+    <rect x="408" y="1008" width="118" height="50" rx="12" fill="#fff"/><rect x="554" y="1008" width="118" height="50" rx="12" fill="#fff"/>
+    <rect x="446" y="1082" width="188" height="54" rx="13" fill="#00a7b5"/>
+    <rect x="408" y="1256" width="264" height="96" rx="14" fill="#7a8a9c" opacity=".35"/>
+  </g>
+  <rect x="112" y="1534" width="856" height="150" rx="24" fill="#00a7b5"/>
+  <text x="540" y="1596" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="42" font-weight="900" fill="#fff">点击播放 30-60 秒竖屏样片</text>
+  <text x="540" y="1652" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#fff">说明书级示意动画，具体以实物为准</text>
+</svg>

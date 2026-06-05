@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>视频说明书审核台 — Phase 1</title>
+<style>
+  :root {
+    --bg: #f7fbff;
+    --card: #fff;
+    --text: #172033;
+    --muted: #526074;
+    --border: #dbe9f5;
+    --accent: #00a7b5;
+    --high: #ef476f;
+    --medium: #ffd166;
+    --low: #31d158;
+    --brand: #14213d;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 24px;
+  }
+  header {
+    max-width: 1100px;
+    margin: 0 auto 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  h1 { font-size: 32px; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  button {
+    padding: 10px 20px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button.ghost {
+    background: transparent;
+    color: var(--accent);
+  }
+  button:hover { opacity: 0.85; }
+
+  .tabs {
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    display: flex;
+    gap: 4px;
+  }
+  .tab {
+    padding: 10px 22px;
+    border: 2px solid var(--border);
+    border-radius: 8px 8px 0 0;
+    background: var(--card);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab.active { border-color: var(--accent); background: #eafcff; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .summary-bar {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .summary-chip {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .summary-chip.total { background: var(--border); }
+  .summary-chip.ok { background: #d4edda; color: #155724; }
+  .summary-chip.warn { background: #fff3cd; color: #856404; }
+  .summary-chip.bad { background: #f8d7da; color: #721c24; }
+
+  .block-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .block-card.reviewed-ok { border-color: #31d158; }
+  .block-card.reviewed-warn { border-color: #ffd166; }
+  .block-card.reviewed-bad { border-color: #ef476f; }
+
+  .block-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .block-head h3 { font-size: 18px; margin-right: auto; }
+  .badge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .badge.high { background: #fce4ec; color: var(--high); }
+  .badge.medium { background: #fff8e1; color: #c79100; }
+  .badge.low { background: #e8f5e9; color: #2e7d32; }
+  .badge.type { background: #e3f2fd; color: #1565c0; }
+
+  .facts { margin: 8px 0 14px; }
+  .facts li { margin-bottom: 4px; }
+
+  .review-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .review-btn {
+    padding: 6px 18px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .review-btn.ok { border-color: #31d158; color: #31d158; }
+  .review-btn.warn { border-color: #ffd166; color: #c79100; }
+  .review-btn.bad { border-color: #ef476f; color: #ef476f; }
+  .review-btn.active-ok { background: #31d158; color: #fff; }
+  .review-btn.active-warn { background: #ffd166; color: #14213d; }
+  .review-btn.active-bad { background: #ef476f; color: #fff; }
+
+  .clip-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .clip-card h3 { margin-bottom: 6px; }
+  .narration-item, .beat-item {
+    padding: 6px 12px;
+    margin: 4px 0;
+    border-left: 4px solid var(--accent);
+    background: #f0faff;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .safety-banner {
+    background: #fff3cd;
+    border: 2px solid #ffc107;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .safety-banner h3 { color: #856404; }
+
+  textarea.notes {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    resize: vertical;
+  }
+
+  @media (max-width: 700px) {
+    body { padding: 12px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>📋 视频说明书审核台</h1>
+    <div class="meta" id="headerMeta">加载中…</div>
+  </div>
+  <div class="toolbar">
+    <button onclick="exportReport()">📥 导出审核报告</button>
+    <button class="ghost" onclick="resetReview()">🔄 重置审核</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('blocks')">内容块审核</button>
+  <button class="tab" onclick="switchTab('storyboard')">分镜审核</button>
+  <button class="tab" onclick="switchTab('safety')">⚠️ 安全审查</button>
+</div>
+
+<div class="container">
+  <!-- Summary bar -->
+  <div class="summary-bar" id="summaryBar"></div>
+
+  <!-- Panel: Content Blocks -->
+  <div class="panel active" id="panel-blocks"></div>
+
+  <!-- Panel: Storyboard -->
+  <div class="panel" id="panel-storyboard"></div>
+
+  <!-- Panel: Safety -->
+  <div class="panel" id="panel-safety"></div>
+</div>
+
+<script>
+// ── Load data ────────────────────────────────────────────────────
+let manual = null;
+let storyboard = null;
+let reviewState = {};
+
+const LS_KEY = 'videomanual_review_phase1';
+
+async function init() {
+  try {
+    const [mRes, sRes] = await Promise.all([
+      fetch('../phase0/manual_extraction.json'),
+      fetch('../phase0/storyboard.json'),
+    ]);
+    manual = await mRes.json();
+    storyboard = await sRes.json();
+  } catch (e) {
+    document.getElementById('headerMeta').textContent = '❌ JSON 加载失败，请在 vite serve 或 http 服务下打开本页。';
+    return;
+  }
+
+  document.getElementById('headerMeta').innerHTML =
+    `<strong>${manual.product.brand} ${manual.product.name}</strong> — ${manual.product.models.join(' / ')} — ${manual.product.manual_pages} 页说明书`;
+
+  // Load saved review state
+  const saved = localStorage.getItem(LS_KEY);
+  if (saved) {
+    try { reviewState = JSON.parse(saved); } catch(e) {}
+  }
+
+  renderBlocks();
+  renderStoryboard();
+  renderSafety();
+  updateSummary();
+}
+
+// ── Review actions ────────────────────────────────────────────────
+function setReview(blockId, status) {
+  reviewState[blockId] = status;
+  localStorage.setItem(LS_KEY, JSON.stringify(reviewState));
+  renderBlocks();
+  renderStoryboard();
+  renderSafety();
+  updateSummary();
+}
+
+function setNotes(blockId, notes) {
+  if (!reviewState[blockId]) reviewState[blockId] = 'pending';
+  reviewState[blockId + '_notes'] = notes;
+  localStorage.setItem(LS_KEY, JSON.stringify(reviewState));
+}
+
+function resetReview() {
+  if (!confirm('确认重置所有审核状态？')) return;
+  reviewState = {};
+  localStorage.removeItem(LS_KEY);
+  renderBlocks();
+  renderStoryboard();
+  renderSafety();
+  updateSummary();
+}
+
+// ── Summary ───────────────────────────────────────────────────────
+function updateSummary() {
+  const allIds = getAllIds();
+  let ok = 0, warn = 0, bad = 0, pending = 0;
+  for (const id of allIds) {
+    const s = reviewState[id] || 'pending';
+    if (s === 'ok') ok++;
+    else if (s === 'warn') warn++;
+    else if (s === 'bad') bad++;
+    else pending++;
+  }
+  document.getElementById('summaryBar').innerHTML = `
+    <span class="summary-chip total">📊 总计 ${allIds.length} 项</span>
+    <span class="summary-chip ok">✅ 已确认 ${ok}</span>
+    <span class="summary-chip warn">⚠️ 需修改 ${warn}</span>
+    <span class="summary-chip bad">❌ 未通过 ${bad}</span>
+    <span class="summary-chip" style="background:#e2e3e5;color:#383d41;">⏳ 待审核 ${pending}</span>
+  `;
+}
+
+function getAllIds() {
+  const ids = [];
+  if (manual) manual.content_blocks.forEach(b => ids.push(b.id));
+  if (storyboard) storyboard.clips.forEach(c => ids.push('clip-' + c.id));
+  return ids;
+}
+
+function statusLabel(s) {
+  if (s === 'ok') return '✅ 已确认';
+  if (s === 'warn') return '⚠️ 需修改';
+  if (s === 'bad') return '❌ 未通过';
+  return '⏳ 待审核';
+}
+
+function cardClass(s) {
+  if (s === 'ok') return 'reviewed-ok';
+  if (s === 'warn') return 'reviewed-warn';
+  if (s === 'bad') return 'reviewed-bad';
+  return '';
+}
+
+// ── Render: Content Blocks ────────────────────────────────────────
+function renderBlocks() {
+  if (!manual) return;
+  const container = document.getElementById('panel-blocks');
+  container.innerHTML = manual.content_blocks.map(b => {
+    const s = reviewState[b.id] || 'pending';
+    const notes = reviewState[b.id + '_notes'] || '';
+    return `
+      <div class="block-card ${cardClass(s)}" id="block-${b.id}">
+        <div class="block-head">
+          <h3>${b.id}</h3>
+          <span class="badge type">${b.type}</span>
+          <span class="badge ${b.risk_level}">风险: ${b.risk_level.toUpperCase()}</span>
+          <span>📄 页码 ${b.source_pages.join(', ')}</span>
+          <span style="margin-left:auto;font-weight:700;font-size:14px;">${statusLabel(s)}</span>
+        </div>
+        <ul class="facts">
+          ${b.facts.map(f => `<li>${f}</li>`).join('')}
+        </ul>
+        <div style="color:var(--muted);font-size:13px;margin-bottom:8px;">📦 阶段输出: ${b.phase0_output}</div>
+        <textarea class="notes" placeholder="审核备注…" onchange="setNotes('${b.id}', this.value)">${notes}</textarea>
+        <div class="review-actions">
+          <button class="review-btn ok ${s==='ok'?'active-ok':''}" onclick="setReview('${b.id}','ok')">✅ 确认</button>
+          <button class="review-btn warn ${s==='warn'?'active-warn':''}" onclick="setReview('${b.id}','warn')">⚠️ 需修改</button>
+          <button class="review-btn bad ${s==='bad'?'active-bad':''}" onclick="setReview('${b.id}','bad')">❌ 不通过</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ── Render: Storyboard ────────────────────────────────────────────
+function renderStoryboard() {
+  if (!storyboard) return;
+  const container = document.getElementById('panel-storyboard');
+  container.innerHTML = storyboard.clips.map(c => {
+    const id = 'clip-' + c.id;
+    const s = reviewState[id] || 'pending';
+    const notes = reviewState[id + '_notes'] || '';
+    return `
+      <div class="clip-card ${cardClass(s)}">
+        <div class="block-head">
+          <h3>🎬 ${c.title}</h3>
+          <span>⏱ ${c.duration_seconds}s</span>
+          <span>📄 页码 ${c.source_pages.join(', ')}</span>
+          <span style="margin-left:auto;font-weight:700;font-size:14px;">${statusLabel(s)}</span>
+        </div>
+        <p style="color:var(--muted);margin-bottom:8px;">视频: ${c.video}</p>
+        <div><strong>旁白:</strong></div>
+        ${c.narration.map(n => `<div class="narration-item">🎙 ${n}</div>`).join('')}
+        <div style="margin-top:8px;"><strong>画面节奏:</strong></div>
+        ${c.visual_beats.map(v => `<div class="beat-item">🎞 ${v}</div>`).join('')}
+        <textarea class="notes" placeholder="审核备注…" onchange="setNotes('${id}', this.value)">${notes}</textarea>
+        <div class="review-actions">
+          <button class="review-btn ok ${s==='ok'?'active-ok':''}" onclick="setReview('${id}','ok')">✅ 确认</button>
+          <button class="review-btn warn ${s==='warn'?'active-warn':''}" onclick="setReview('${id}','warn')">⚠️ 需修改</button>
+          <button class="review-btn bad ${s==='bad'?'active-bad':''}" onclick="setReview('${id}','bad')">❌ 不通过</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ── Render: Safety ────────────────────────────────────────────────
+function renderSafety() {
+  if (!manual) return;
+  const highRisk = manual.content_blocks.filter(b => b.risk_level === 'high');
+  const container = document.getElementById('panel-safety');
+  if (highRisk.length === 0) {
+    container.innerHTML = '<p>无高风险内容块。</p>';
+    return;
+  }
+  container.innerHTML = `
+    <div class="safety-banner">
+      <h3>⚠️ 以下 ${highRisk.length} 项标注为高风险，正式发布前需由产品、售后或法规人员确认。</h3>
+    </div>
+    ${highRisk.map(b => {
+      const s = reviewState[b.id] || 'pending';
+      return `
+        <div class="block-card ${cardClass(s)}">
+          <div class="block-head">
+            <h3>${b.id}</h3>
+            <span class="badge high">高风险</span>
+            <span style="margin-left:auto;">${statusLabel(s)}</span>
+          </div>
+          <ul class="facts">
+            ${b.facts.map(f => `<li>${f}</li>`).join('')}
+          </ul>
+          <div class="review-actions">
+            <button class="review-btn ok ${s==='ok'?'active-ok':''}" onclick="setReview('${b.id}','ok')">✅ 确认</button>
+            <button class="review-btn warn ${s==='warn'?'active-warn':''}" onclick="setReview('${b.id}','warn')">⚠️ 需修改</button>
+            <button class="review-btn bad ${s==='bad'?'active-bad':''}" onclick="setReview('${b.id}','bad')">❌ 不通过</button>
+          </div>
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+// ── Tab switching ─────────────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.tab:nth-child(${name==='blocks'?1:name==='storyboard'?2:3})`).classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+}
+
+// ── Export ────────────────────────────────────────────────────────
+function exportReport() {
+  const report = {
+    exportedAt: new Date().toISOString(),
+    product: manual?.product || {},
+    reviewState,
+    contentBlocks: manual?.content_blocks.map(b => ({
+      id: b.id,
+      type: b.type,
+      risk_level: b.risk_level,
+      review: reviewState[b.id] || 'pending',
+      notes: reviewState[b.id + '_notes'] || '',
+    })) || [],
+    clips: storyboard?.clips.map(c => ({
+      id: 'clip-' + c.id,
+      title: c.title,
+      review: reviewState['clip-' + c.id] || 'pending',
+      notes: reviewState['clip-' + c.id + '_notes'] || '',
+    })) || [],
+  };
+
+  const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `review-report-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-06-05T03:10:43.579Z",
+  "qrTarget": "http://192.168.3.170:4176/",
+  "clips": [
+    {
+      "id": "01-humidifier",
+      "expectedSeconds": 45,
+      "mp4": "public/assets/videos/01-humidifier.mp4",
+      "subtitleExists": true,
+      "audioSourceExists": true,
+      "duration": "00:00:45.05",
+      "hasVideo": true,
+      "hasAudio": true,
+      "resolution": "720x1280"
+    },
+    {
+      "id": "02-oxygen-start",
+      "expectedSeconds": 50,
+      "mp4": "public/assets/videos/02-oxygen-start.mp4",
+      "subtitleExists": true,
+      "audioSourceExists": true,
+      "duration": "00:00:50.05",
+      "hasVideo": true,
+      "hasAudio": true,
+      "resolution": "720x1280"
+    },
+    {
+      "id": "03-alarm",
+      "expectedSeconds": 40,
+      "mp4": "public/assets/videos/03-alarm.mp4",
+      "subtitleExists": true,
+      "audioSourceExists": true,
+      "duration": "00:00:40.05",
+      "hasVideo": true,
+      "hasAudio": true,
+      "resolution": "720x1280"
+    }
+  ],
+  "acceptance": {
+    "allVideosHaveAudio": true,
+    "allVideosHaveVideo": true,
+    "allSubtitlesExist": true,
+    "mobileResolution": true
+  }
+}
