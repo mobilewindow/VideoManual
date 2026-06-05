@@ -1,57 +1,31 @@
-# 松下制氧机 ZY-5EW / ZY-3EW 视频说明书原型
+# 松下制氧机 ZY-5EW / ZY-3EW 视频说明书
 
-第一阶段交付内容：
+## Phase 0（已完成）
+- 本地离线网页、3 条 MP4 样片、TTS 旁白、SRT 字幕、二维码
 
-- 本地离线网页：`index.html`
-- Phase 0 结构化产物：`phase0/manual_extraction.json`、`phase0/storyboard.json`、`phase0/content_plan.md`、`phase0/acceptance_report.md`
-- 三条手机竖屏 MP4 样片：`public/assets/videos/`
-- 三条中文普通话旁白音频：已合成进 MP4，源 WAV 在 `public/assets/audio/`
-- 三条 WebM 备份样片：`public/assets/videos/`
-- 三条字幕文件：`public/assets/subtitles/`
-- 三张竖屏海报：`public/assets/posters/`
-- 动画渲染页：`public/renderer.html`
-- 视频生成脚本：`tools/render-videos.mjs`、`tools/render-mp4-from-frames.mjs`
-- 配音合成脚本：`tools/generate-narration.ps1`
-- 二维码生成脚本：`tools/generate_phase0_qr.mjs`
-- 验证脚本：`tools/verify_phase0.mjs`
+## Phase 1（已完成 — 2026-06-05）
+- 数据驱动化：`src/data.js` 从 storyboard.json / manual_extraction.json 自动生成页面数据
+- 审核台：`public/review.html` 三面板审核工具（内容块/分镜/安全审查）
+- Remotion 视频引擎：`src/remotion/` 7 段合成，React 动画渲染（替代 SVG+FFmpeg）
+- 扩展 4 段视频模板：认识操作面板、定时设置、雾化操作、关机收纳
+- 7 张 Remotion 渲染高质量 PNG 海报
+- Git 仓库已初始化，本地提交完成
 
-样片列表：
+## 待完成（需手动操作）
+- GitHub 推送：Chrome 中登录 github.com（Google: mobilewindow@gmail.com），然后运行：
+  ```
+  gh auth login --web
+  gh repo create VideoManual --public --source=. --push
+  ```
+- HeyGen 数字人视频：Chrome 中登录 app.heygen.com（Google 账号），
+  提示词见 `tools/heygen-prompts.md`，逐条粘贴生成 7 段 AI 讲解视频
+- Remotion 渲染全部 MP4：`npm run remotion:render:all`
 
-| 文件 | 主题 | 时长 |
-| --- | --- | --- |
-| `01-humidifier.mp4` | 安装湿化瓶 | 约 45 秒 |
-| `02-oxygen-start.mp4` | 开机吸氧 | 约 50 秒 |
-| `03-alarm.mp4` | 报警故障速查 | 约 40 秒 |
-
-说明：
-
-- 当前产品画面为说明书级示意动画，正式版可替换为实拍素材。
-- 当前旁白使用 Windows 中文 TTS 女声 `Microsoft Huihui Desktop` 生成，正式版可替换为真人配音或数字人平台音频。
-- 二维码第一阶段指向本地网页入口；部署公网后替换为线上 URL 即可。
-- 旁白文本已体现在 `.srt` 字幕文件中，可作为后续数字人配音稿。
-- Canva / HeyGen / Remotion 插件若不可用，Phase 0 使用本地 SVG/HTML、Windows TTS、Canvas/FFmpeg 完成；Phase 1 可替换为国产设计平台、剪映数字人、腾讯智影、硅基智能、可灵/即梦等工具。
-
-本地预览：
-
-```powershell
-npm run serve
-```
-
-重新生成 MP4：
-
-```powershell
-npm run render:mp4
-```
-
-重新生成并合成旁白：
-
-```powershell
-pwsh -ExecutionPolicy Bypass -File tools\generate-narration.ps1
-```
-
-生成 Phase 0 数据包、二维码和验证报告：
-
-```powershell
-npm run phase0:qr
-npm run phase0:verify
-```
+## 可用命令
+| 命令 | 用途 |
+|------|------|
+| `npm run serve` | 本地预览主页面 |
+| `npm run build` | 构建生产版本 |
+| `npm run remotion:studio` | Remotion Studio 预览 |
+| `npm run remotion:render:all` | 渲染全部 7 段视频 |
+| `npm run phase0:verify` | Phase 0 验证 |

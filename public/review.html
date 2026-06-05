@@ -118,7 +118,7 @@
     border-radius: 999px;
     font-size: 12px;
     font-weight: 800;
-    text-transform: uppercase;
+    
   }
   .badge.high { background: #fce4ec; color: var(--high); }
   .badge.medium { background: #fff8e1; color: #c79100; }
@@ -232,6 +232,13 @@ let storyboard = null;
 let reviewState = {};
 
 const LS_KEY = 'videomanual_review_phase1';
+const 类型中文 = { safety: "安全提醒", procedure: "操作步骤", fault: "故障", maintenance: "维护保养", reference: "参考信息" };
+const 风险中文 = { high: "高", medium: "中", low: "低" };
+const 区块名称 = {
+  "safety-core": "安全核心", "humidifier-installation": "湿化瓶安装", "oxygen-start": "开机吸氧",
+  "alarm-lookup": "报警故障速查", "maintenance": "维护保养",
+  "panel-overview": "操作面板", "timer-setting": "定时设置", "nebulizer-operation": "雾化操作", "shutdown-storage": "关机收纳"
+};
 
 async function init() {
   try {
@@ -338,9 +345,9 @@ function renderBlocks() {
     return `
       <div class="block-card ${cardClass(s)}" id="block-${b.id}">
         <div class="block-head">
-          <h3>${b.id}</h3>
-          <span class="badge type">${b.type}</span>
-          <span class="badge ${b.risk_level}">风险: ${b.risk_level.toUpperCase()}</span>
+          <h3>${区块名称[b.id] || b.id}</h3>
+          <span class="badge type">${类型中文[b.type] || b.type}</span>
+          <span class="badge ${b.risk_level}">风险: ${风险中文[b.risk_level] || b.risk_level}</span>
           <span>📄 页码 ${b.source_pages.join(', ')}</span>
           <span style="margin-left:auto;font-weight:700;font-size:14px;">${statusLabel(s)}</span>
         </div>

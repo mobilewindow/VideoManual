@@ -140,14 +140,14 @@ function App() {
 
       <section className="phase0-note">
         <div>
-          <h2>Phase 0 验证样机</h2>
+          <h2>验证样机</h2>
           <p>本样机已跑通传统 PDF 说明书到手机网页、三条竖屏视频、SRT 字幕、中文旁白和二维码的最小闭环。当前产品画面为示意动画，后续可替换实拍素材和数字人口播。</p>
           <p style="margin-top:10px;">🔍 <a href="review.html" style="color:#00a7b5;font-weight:700;">打开审核台</a> — 确认抽取内容、分镜和安全提示</p>
         </div>
         <div className="tool-fallbacks">
-          <span>Canva 不可用：本地 SVG/HTML 海报或国产设计平台替代</span>
-          <span>HeyGen 不可用：剪映数字人、腾讯智影、硅基智能或卡通讲解员替代</span>
-          <span>Remotion 插件不可用：npm Remotion、Canvas、FFmpeg 替代</span>
+          <span>设计平台不可用：本地 SVG/HTML 海报或国产设计平台替代</span>
+          <span>数字人平台不可用：剪映数字人、腾讯智影、硅基智能或卡通讲解员替代</span>
+          <span>动画渲染不可用：Canvas + FFmpeg 替代方案</span>
         </div>
       </section>
     </main>

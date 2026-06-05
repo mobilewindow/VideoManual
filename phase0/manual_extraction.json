@@ -102,7 +102,9 @@
         "氧气是助燃气体，使用时禁止吸烟并远离明火。",
         "制氧机四周应保持通风，距墙壁、家具等类似物 10 cm 以上。"
       ],
-      "phase0_output": "网页安全卡片，后续可扩展为开场提醒视频。"
+      "phase0_output": "网页安全卡片，后续可扩展为开场提醒视频。",
+      "type_zh": "安全提醒",
+      "risk_level_zh": "高"
     },
     {
       "id": "humidifier-installation",
@@ -118,7 +120,9 @@
         "将湿化瓶装回湿化瓶舱室。",
         "使用时必须安装湿化瓶，无论瓶内有水与否。"
       ],
-      "phase0_output": "01-humidifier.mp4 + 01-humidifier.srt"
+      "phase0_output": "01-humidifier.mp4 + 01-humidifier.srt",
+      "type_zh": "操作步骤",
+      "risk_level_zh": "中"
     },
     {
       "id": "oxygen-start",
@@ -137,7 +141,9 @@
         "连接鼻氧管开始吸氧，管路不能堵塞或扭结。",
         "初始开机约 30 分钟后氧浓度达到稳定值。"
       ],
-      "phase0_output": "02-oxygen-start.mp4 + 02-oxygen-start.srt"
+      "phase0_output": "02-oxygen-start.mp4 + 02-oxygen-start.srt",
+      "type_zh": "操作步骤",
+      "risk_level_zh": "高"
     },
     {
       "id": "alarm-lookup",
@@ -157,7 +163,9 @@
         "E3 表示低氧浓度故障报警。",
         "E4 表示传感器通讯故障。"
       ],
-      "phase0_output": "03-alarm.mp4 + 03-alarm.srt + 网页故障速查表"
+      "phase0_output": "03-alarm.mp4 + 03-alarm.srt + 网页故障速查表",
+      "type_zh": "故障",
+      "risk_level_zh": "高"
     },
     {
       "id": "maintenance",
@@ -175,7 +183,9 @@
         "过滤毛毡不可清洗，建议 100 小时更换一次。",
         "湿化瓶中的水应每天更换，每周清洗一次。"
       ],
-      "phase0_output": "网页图文保养卡片。"
+      "phase0_output": "网页图文保养卡片。",
+      "type_zh": "维护保养",
+      "risk_level_zh": "中"
     },
     {
       "id": "panel-overview",
@@ -191,7 +201,9 @@
         "显示屏显示当前流量档位、定时剩余时间。",
         "指示灯可显示电源、运行和故障状态。"
       ],
-      "phase0_output": "04-panel-overview.mp4 (Phase 1)"
+      "phase0_output": "04-panel-overview.mp4 (Phase 1)",
+      "type_zh": "参考信息",
+      "risk_level_zh": "低"
     },
     {
       "id": "timer-setting",
@@ -208,7 +220,9 @@
         "不设置定时则持续运行直到手动关闭。",
         "定时到达后自动停止制氧。"
       ],
-      "phase0_output": "05-timer.mp4 (Phase 1)"
+      "phase0_output": "05-timer.mp4 (Phase 1)",
+      "type_zh": "操作步骤",
+      "risk_level_zh": "低"
     },
     {
       "id": "nebulizer-operation",
@@ -225,7 +239,9 @@
         "连接雾化管路和面罩或咬嘴。",
         "调节至雾化档位开始雾化。"
       ],
-      "phase0_output": "06-nebulizer.mp4 (Phase 1)"
+      "phase0_output": "06-nebulizer.mp4 (Phase 1)",
+      "type_zh": "操作步骤",
+      "risk_level_zh": "中"
     },
     {
       "id": "shutdown-storage",
@@ -242,7 +258,9 @@
         "湿化瓶中剩余的水应倒掉并晾干。",
         "设备应置于干燥通风处存放。"
       ],
-      "phase0_output": "07-shutdown.mp4 (Phase 1)"
+      "phase0_output": "07-shutdown.mp4 (Phase 1)",
+      "type_zh": "操作步骤",
+      "risk_level_zh": "中"
     }
   ],
   "page_text_samples": {
