@@ -162,22 +162,16 @@ function App() {
 
 function ChapterDetail({ chapter }) {
   const videoRef = useRef(null);
-  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
-    videoRef.current?.load();
+    const el = videoRef.current;
+    if (el) el.load();
   }, [chapter.id]);
 
   return (
     <article className="chapter-detail">
       <div className="phone-frame">
-        {!videoReady && (
-    <div className="video-loading">
-      <div className="loading-spinner" />
-      <span>视频加载中…</span>
-    </div>
-  )}
-          <video
+        <video
           ref={videoRef}
           controls
           playsInline
