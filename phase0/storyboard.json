@@ -30,7 +30,7 @@
         9,
         10
       ],
-      "video": "public/assets/videos/01-humidifier.mp4",
+      "video": "public/assets/videos/01-humidifier-remotion.mp4",
       "subtitle": "public/assets/subtitles/01-humidifier.srt",
       "audio_source": "public/assets/audio/01-humidifier.wav",
       "narration": [
@@ -56,7 +56,7 @@
         11,
         12
       ],
-      "video": "public/assets/videos/02-oxygen-start.mp4",
+      "video": "public/assets/videos/02-oxygen-start-remotion.mp4",
       "subtitle": "public/assets/subtitles/02-oxygen-start.srt",
       "audio_source": "public/assets/audio/02-oxygen-start.wav",
       "narration": [
@@ -83,7 +83,7 @@
         19,
         24
       ],
-      "video": "public/assets/videos/03-alarm.mp4",
+      "video": "public/assets/videos/03-alarm-remotion.mp4",
       "subtitle": "public/assets/subtitles/03-alarm.srt",
       "audio_source": "public/assets/audio/03-alarm.wav",
       "narration": [

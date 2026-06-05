@@ -31,6 +31,12 @@ function App() {
   const active = chapters.find((chapter) => chapter.id === activeId);
 
   useEffect(() => {
+    // 平滑滚动
+    document.documentElement.style.scrollBehavior = "smooth";
+    return () => { document.documentElement.style.scrollBehavior = ""; };
+  }, []);
+
+  useEffect(() => {
     const target = window.location.href.split('#')[0] || 'index.html';
     QRCode.toDataURL(target, {
       width: 420,
@@ -156,6 +162,7 @@ function App() {
 
 function ChapterDetail({ chapter }) {
   const videoRef = useRef(null);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     videoRef.current?.load();
@@ -164,7 +171,13 @@ function ChapterDetail({ chapter }) {
   return (
     <article className="chapter-detail">
       <div className="phone-frame">
-        <video
+        {!videoReady && (
+    <div className="video-loading">
+      <div className="loading-spinner" />
+      <span>视频加载中…</span>
+    </div>
+  )}
+          <video
           ref={videoRef}
           controls
           playsInline

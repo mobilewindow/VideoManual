@@ -201,6 +201,7 @@
   </div>
   <div class="toolbar">
     <button onclick="exportReport()">📥 导出审核报告</button>
+    <button onclick="bulkConfirm()">✅ 全部确认</button>
     <button class="ghost" onclick="resetReview()">🔄 重置审核</button>
   </div>
 </header>
@@ -306,7 +307,7 @@ function updateSummary() {
     else pending++;
   }
   document.getElementById('summaryBar').innerHTML = `
-    <span class="summary-chip total">📊 总计 ${allIds.length} 项</span>
+    <span class="summary-chip total">📊 总计 ${allIds.length} 项 — ${Math.round(ok/allIds.length*100) || 0}% 已确认</span>
     <span class="summary-chip ok">✅ 已确认 ${ok}</span>
     <span class="summary-chip warn">⚠️ 需修改 ${warn}</span>
     <span class="summary-chip bad">❌ 未通过 ${bad}</span>
@@ -435,6 +436,16 @@ function renderSafety() {
 }
 
 // ── Tab switching ─────────────────────────────────────────────────
+function bulkConfirm() {
+  if (!confirm("确认将所有内容块和分镜都标记为【已确认】？")) return;
+  getAllIds().forEach(id => { reviewState[id] = "ok"; });
+  localStorage.setItem(LS_KEY, JSON.stringify(reviewState));
+  renderBlocks();
+  renderStoryboard();
+  renderSafety();
+  updateSummary();
+}
+
 function switchTab(name) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
