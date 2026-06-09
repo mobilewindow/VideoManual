@@ -18,15 +18,23 @@ import {
 
 // ── Icon & tag mappings ──────────────────────────────────────────
 const ICON_MAP = {
-  "01-humidifier": Droplets,
-  "02-oxygen-start": Power,
-  "03-alarm": BellRing,
+"01-humidifier": Droplets,
+"02-oxygen-start": Power,
+"03-alarm": BellRing,
+"04-panel-overview": Monitor,
+"05-timer": Timer,
+"06-nebulizer": Wind,
+"07-shutdown": PowerOff,
 };
 
 const TAG_MAP = {
-  "01-humidifier": ["准备工作", "每天换水", "必须装好"],
-  "02-oxygen-start": ["接电源", "调流量", "遵医嘱"],
-  "03-alarm": ["绿灯正常", "黄灯警告", "红灯故障"],
+"01-humidifier": ["准备工作", "每天换水", "必须装好"],
+"02-oxygen-start": ["接电源", "调流量", "遵医嘱"],
+"03-alarm": ["绿灯正常", "黄灯警告", "红灯故障"],
+"04-panel-overview": ["正面面板", "显示屏", "按键说明"],
+"05-timer": ["定时加减", "最长120分钟", "自动停机"],
+"06-nebulizer": ["雾化组件", "加药液", "雾化档位"],
+"07-shutdown": ["关机顺序", "拔插头", "收纳存放"],
 };
 
 // ── Product ───────────────────────────────────────────────────────
@@ -87,5 +95,6 @@ export const faultCodes = [
   ["E3", "低氧浓度故障报警", "关闭电源重新打开，仍存在请联系售后。"],
   ["E4", "传感器通讯故障", "立即联系供应商或经销商。"],
 ];
+
 
 
