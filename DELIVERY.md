@@ -12,23 +12,20 @@
 - **Phase 1 补充（2026-06-09）**：所有 7 段 Remotion MP4 确认带 AAC 音轨，补齐 01-07 WebM 回退文件
 - Git 仓库已初始化，本地提交完成
 
-## 待完成（需 VPN/代理 — 境内网络限制）
+## 待完成
 
-### GitHub 推送
-在有 VPN 的环境中运行：
+### GitHub 推送（需 VPN）
+连 VPN 后执行：
 ```
-powershell -File push-to-github.ps1
+git push -u origin master
 ```
-或手动执行：
-```
-gh auth login --web
-gh repo create VideoManual --public --source=. --push
-```
-认证时用 Google 账号：mobilewindow@gmail.com
+（仓库 `mobilewindow/VideoManual` 已存在，GH 已登录认证）
 
-### HeyGen 数字人视频
-在可以访问 app.heygen.com 的环境中，用 Google 账号 mobilewindow@gmail.com 登录，
-提示词见 `tools/heygen-prompts.md`，逐条粘贴生成 7 段 AI 讲解视频。
+### 数字人讲解视频（国内平台，无需 VPN）
+详见 [tools/digital-human-guide.md](tools/digital-human-guide.md)。
+推荐 **腾讯智影**（https://zhihui.qq.com）→ 数字人播报，微信扫码即用。
+7 段提示词已写好，逐段粘贴生成即可（文件名 `-digital.mp4`）。
+备选：**剪映专业版**（https://www.capcut.cn）→ 图文成片。
 
 ## 可用命令
 | 命令 | 用途 |
