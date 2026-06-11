@@ -23,9 +23,9 @@ git push -u origin master
 
 ### 数字人讲解视频（国内平台，无需 VPN）
 详见 [tools/digital-human-guide.md](tools/digital-human-guide.md)。
-推荐 **腾讯智影**（https://zhihui.qq.com）→ 数字人播报，微信扫码即用。
+推荐 **剪映专业版**（https://www.capcut.cn）→ 图文成片 → 数字人播报。
 7 段提示词已写好，逐段粘贴生成即可（文件名 `-digital.mp4`）。
-备选：**剪映专业版**（https://www.capcut.cn）→ 图文成片。
+备选：**来画**（https://www.laihua.com）→ Web 端数字人短视频。
 
 ## 可用命令
 | 命令 | 用途 |
