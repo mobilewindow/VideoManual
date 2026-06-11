@@ -30,7 +30,7 @@
         9,
         10
       ],
-      "video": "public/assets/videos/01-humidifier-remotion.mp4",
+      "video": "public/assets/videos/01-humidifier-digital.mp4",
       "subtitle": "public/assets/subtitles/01-humidifier.srt",
       "audio_source": "public/assets/audio/01-humidifier.wav",
       "narration": [
@@ -56,7 +56,7 @@
         11,
         12
       ],
-      "video": "public/assets/videos/02-oxygen-start-remotion.mp4",
+      "video": "public/assets/videos/02-oxygen-start-digital.mp4",
       "subtitle": "public/assets/subtitles/02-oxygen-start.srt",
       "audio_source": "public/assets/audio/02-oxygen-start.wav",
       "narration": [
@@ -83,7 +83,7 @@
         19,
         24
       ],
-      "video": "public/assets/videos/03-alarm-remotion.mp4",
+      "video": "public/assets/videos/03-alarm-digital.mp4",
       "subtitle": "public/assets/subtitles/03-alarm.srt",
       "audio_source": "public/assets/audio/03-alarm.wav",
       "narration": [
@@ -108,7 +108,7 @@
         7,
         8
       ],
-      "video": "public/assets/videos/04-panel-overview.mp4",
+      "video": "public/assets/videos/04-panel-overview-digital.mp4",
       "subtitle": "public/assets/subtitles/04-panel-overview.srt",
       "audio_source": "public/assets/audio/04-panel-overview.wav",
       "narration": [
@@ -133,7 +133,7 @@
         11,
         12
       ],
-      "video": "public/assets/videos/05-timer.mp4",
+      "video": "public/assets/videos/05-timer-digital.mp4",
       "subtitle": "public/assets/subtitles/05-timer.srt",
       "audio_source": "public/assets/audio/05-timer.wav",
       "narration": [
@@ -158,7 +158,7 @@
         13,
         14
       ],
-      "video": "public/assets/videos/06-nebulizer.mp4",
+      "video": "public/assets/videos/06-nebulizer-digital.mp4",
       "subtitle": "public/assets/subtitles/06-nebulizer.srt",
       "audio_source": "public/assets/audio/06-nebulizer.wav",
       "narration": [
@@ -185,7 +185,7 @@
         14,
         17
       ],
-      "video": "public/assets/videos/07-shutdown.mp4",
+      "video": "public/assets/videos/07-shutdown-digital.mp4",
       "subtitle": "public/assets/subtitles/07-shutdown.srt",
       "audio_source": "public/assets/audio/07-shutdown.wav",
       "narration": [
